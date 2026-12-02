@@ -1,0 +1,67 @@
+{
+  "chosen": [
+    3,
+    0.08,
+    0.25
+  ],
+  "calibration": {
+    "events": 80,
+    "baseline": {
+      "counts": {
+        "truth_tracks": 2363,
+        "output_candidates": 2229,
+        "matched_tracks": 2174,
+        "fake_candidates": 55
+      },
+      "efficiency": 0.920016927634363,
+      "fake_rate": 0.024674742036787798
+    },
+    "selected": {
+      "counts": {
+        "truth_tracks": 2363,
+        "output_candidates": 2234,
+        "matched_tracks": 2178,
+        "fake_candidates": 56
+      },
+      "efficiency": 0.9217096910706729,
+      "fake_rate": 0.025067144136078783
+    }
+  },
+  "test": {
+    "events": 120,
+    "baseline": {
+      "counts": {
+        "truth_tracks": 3571,
+        "output_candidates": 3390,
+        "matched_tracks": 3296,
+        "fake_candidates": 94
+      },
+      "efficiency": 0.922990758891067,
+      "fake_rate": 0.027728613569321534
+    },
+    "selected": {
+      "counts": {
+        "truth_tracks": 3571,
+        "output_candidates": 3396,
+        "matched_tracks": 3301,
+        "fake_candidates": 95
+      },
+      "efficiency": 0.9243909269112294,
+      "fake_rate": 0.027974087161366314
+    },
+    "unconstrained": {
+      "counts": {
+        "truth_tracks": 3571,
+        "output_candidates": 3476,
+        "matched_tracks": 3347,
+        "fake_candidates": 129
+      },
+      "efficiency": 0.9372724726967236,
+      "fake_rate": 0.03711162255466053
+    },
+    "pool": {
+      "fake_candidates": 50,
+      "new_truth": 51
+    }
+  }
+}

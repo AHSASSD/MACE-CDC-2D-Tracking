@@ -1,0 +1,221 @@
+{
+  "chosen": "1.0_guarded",
+  "calibration": {
+    "baseline": {
+      "counts": {
+        "truth_tracks": 1779,
+        "output_candidates": 1676,
+        "matched_tracks": 1640,
+        "fake_candidates": 36
+      },
+      "efficiency": 0.9218662169758292,
+      "fake_rate": 0.021479713603818614
+    },
+    "0.0_all": {
+      "counts": {
+        "truth_tracks": 1779,
+        "output_candidates": 1676,
+        "matched_tracks": 1640,
+        "fake_candidates": 36
+      },
+      "efficiency": 0.9218662169758292,
+      "fake_rate": 0.021479713603818614
+    },
+    "0.0_guarded": {
+      "counts": {
+        "truth_tracks": 1779,
+        "output_candidates": 1676,
+        "matched_tracks": 1640,
+        "fake_candidates": 36
+      },
+      "efficiency": 0.9218662169758292,
+      "fake_rate": 0.021479713603818614
+    },
+    "0.5_all": {
+      "counts": {
+        "truth_tracks": 1779,
+        "output_candidates": 1686,
+        "matched_tracks": 1647,
+        "fake_candidates": 39
+      },
+      "efficiency": 0.9258010118043845,
+      "fake_rate": 0.023131672597864767
+    },
+    "0.5_guarded": {
+      "counts": {
+        "truth_tracks": 1779,
+        "output_candidates": 1679,
+        "matched_tracks": 1643,
+        "fake_candidates": 36
+      },
+      "efficiency": 0.9235525576166386,
+      "fake_rate": 0.02144133412745682
+    },
+    "1.0_all": {
+      "counts": {
+        "truth_tracks": 1779,
+        "output_candidates": 1693,
+        "matched_tracks": 1651,
+        "fake_candidates": 42
+      },
+      "efficiency": 0.9280494659921305,
+      "fake_rate": 0.024808033077377438
+    },
+    "1.0_guarded": {
+      "counts": {
+        "truth_tracks": 1779,
+        "output_candidates": 1685,
+        "matched_tracks": 1648,
+        "fake_candidates": 37
+      },
+      "efficiency": 0.9263631253513209,
+      "fake_rate": 0.02195845697329377
+    }
+  },
+  "test": {
+    "baseline": {
+      "counts": {
+        "truth_tracks": 3559,
+        "output_candidates": 3358,
+        "fake_candidates": 98,
+        "matched_tracks": 3260
+      },
+      "efficiency": 0.9159876369766788,
+      "fake_rate": 0.029184038117927337
+    },
+    "0.0_all": {
+      "counts": {
+        "truth_tracks": 3559,
+        "output_candidates": 3361,
+        "fake_candidates": 101,
+        "matched_tracks": 3260
+      },
+      "efficiency": 0.9159876369766788,
+      "fake_rate": 0.03005058018446891
+    },
+    "0.0_guarded": {
+      "counts": {
+        "truth_tracks": 3559,
+        "output_candidates": 3359,
+        "fake_candidates": 99,
+        "matched_tracks": 3260
+      },
+      "efficiency": 0.9159876369766788,
+      "fake_rate": 0.02947305745757666
+    },
+    "0.5_all": {
+      "counts": {
+        "truth_tracks": 3559,
+        "output_candidates": 3385,
+        "fake_candidates": 108,
+        "matched_tracks": 3277
+      },
+      "efficiency": 0.9207642596234897,
+      "fake_rate": 0.03190546528803545
+    },
+    "0.5_guarded": {
+      "counts": {
+        "truth_tracks": 3559,
+        "output_candidates": 3370,
+        "fake_candidates": 102,
+        "matched_tracks": 3268
+      },
+      "efficiency": 0.9182354593987075,
+      "fake_rate": 0.030267062314540058
+    },
+    "1.0_all": {
+      "counts": {
+        "truth_tracks": 3559,
+        "output_candidates": 3397,
+        "fake_candidates": 113,
+        "matched_tracks": 3284
+      },
+      "efficiency": 0.9227311042427648,
+      "fake_rate": 0.03326464527524286
+    },
+    "1.0_guarded": {
+      "counts": {
+        "truth_tracks": 3559,
+        "output_candidates": 3377,
+        "fake_candidates": 104,
+        "matched_tracks": 3273
+      },
+      "efficiency": 0.9196403484124754,
+      "fake_rate": 0.030796564998519398
+    }
+  },
+  "cal_events": 60,
+  "test_events": 120,
+  "paired_ci_pp": {
+    "baseline": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0
+      ]
+    ],
+    "0.0_all": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.2008808679286659
+      ]
+    ],
+    "0.0_guarded": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.08864268720447536
+      ]
+    ],
+    "0.5_all": [
+      [
+        0.28042624789680337,
+        0.12207275707894735
+      ],
+      [
+        0.6938758569469471,
+        0.4439972369412361
+      ]
+    ],
+    "0.5_guarded": [
+      [
+        0.08512992972202982,
+        0.01935578093737924
+      ],
+      [
+        0.39173718107711863,
+        0.22743523169442934
+      ]
+    ],
+    "1.0_all": [
+      [
+        0.4040316661423954,
+        0.20888445850257345
+      ],
+      [
+        0.9779336281091868,
+        0.6292144046808735
+      ]
+    ],
+    "1.0_guarded": [
+      [
+        0.19476770509960079,
+        0.0443324500112111
+      ],
+      [
+        0.5660951475475248,
+        0.3043413676133372
+      ]
+    ]
+  }
+}
