@@ -113,6 +113,16 @@ class JointInteractionNetwork(nn.Module):
             outputs.append(checkpoint(self._classify,x,ei,ea,use_reentrant=False) if self.training else self._classify(x,ei,ea))
         return torch.cat(outputs) if outputs else x.new_empty(0)
 
+def forward_edge_logits(model, data, without_d=False):
+    x, edge_attr = data.x, data.edge_attr
+    if without_d:
+        # Keep topology and parameter initialization identical across the ablation.
+        x, edge_attr = x.clone(), edge_attr.clone()
+        x[:, NODE_FEATURES.index('d/10')] = 0
+        edge_attr[:, EDGE_FEATURES.index('delta_d/10')] = 0
+    return model(x, data.edge_index, edge_attr)
+
+
 class FocalLoss(nn.Module):
     def forward(self,logits,target):
         bce=nn.functional.binary_cross_entropy_with_logits(logits.float(),target,reduction='none')

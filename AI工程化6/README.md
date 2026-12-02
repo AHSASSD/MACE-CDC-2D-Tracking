@@ -1,6 +1,18 @@
-> **2026-11-24研究交接入口：** [算法与问题](docs/HANDOFF.md) · [效果与评价口径](docs/RESULTS.md) · [权重清单](docs/MODEL_CATALOG.json) · [复现与路径](docs/REPRODUCTION.md)。稳定两级流程与未成熟OC实验分别保存；最新OC原配置暂不续训。下文保留历史记录。
-
 # AI工程化6
+
+## G 盘数据的两级寻迹与补轨
+
+用 `两级寻迹补轨.py` 独立运行寻迹和补轨。G 盘原始事件须先按评估流程完成 100 ns 死时间重放，再将实际观测到的 `cell_id`、`hit_id` 和 `d` 存成单事件 NPZ。脚本输出各候选的直丝、确认斜丝、待定斜丝 HitID 和 `origin`。
+
+```powershell
+python 两级寻迹补轨.py --multifragment-recovery --event 2452 --input-npz observed_event02452.npz --output tracking_event02452.json
+```
+
+`--validated-recovery` 启用直丝短段拼接与斜丝补全。`--multifragment-recovery` 在此基础上增加多段拼接和专用验收器。两步都保护已确认种子的 hit 归属。500 个独立 G 盘事件的同批对照中，粗三维匹配从 14,248/14,907（95.579%）增加到 14,302/14,907（95.942%），假轨率从 2.223% 到 2.321%，克隆从 3 条到 4 条。结果见 [累计独立复验](joint_training/shared_with_d_20261128/additive_pipeline_replication_20261221/summary.json)。
+
+`--circle-growth-recovery` 启用前两步，再对剩余 hit 做圆拟合拓展及固定几何验收。用此参数替换上面命令中的 `--multifragment-recovery` 即可。另 450 个独立事件上，这一步多找回 8 条真轨，增加 4 条假轨，克隆保持 3 条。局部替换仍在实验阶段。结果见 [圆拟合拓展独立对照](joint_training/shared_with_d_20261128/joint_growth_candidate_gate_20261222/summary.json)。
+
+省略补轨参数时，独立寻迹入口采用 `--multifragment-recovery`。
 
 **2026-11-07新增：保护直丝的粗三维斜丝选点与GenFit交接。** 已参考用户提供的Z.L. Yu三维实现，接入有限斜丝与R及R±d圆柱面的交点、纵向一致性、有限直丝z范围和斜丝竞争。精确拟合仍交给GenFit。200验证事件选方案并复核后，固定300测试事件中79,876个直丝hit全部保留，直丝真轨效率95.3051%保持不变；确认斜丝在有效直丝候选内纯度99.0863%→99.4620%，但进入确认集的正确斜丝94,786→91,695，体现了允许舍弃部分斜丝的取舍。成员达标的粗三维种子8,262/8,818=93.6947%，假种子3.3902%、克隆0.0234%；这些不是GenFit精确拟合成功率。报告见 [粗三维斜丝选点与GenFit交接](joint_training/local_evaluation_epoch126_20261107/coarse_3d_v4_fast_report/粗三维斜丝选点与GenFit交接.md)。
 

@@ -50,7 +50,7 @@ def fit_path(data,indices,probabilities,config):
     member=np.zeros(data.num_nodes,bool);member[indices]=True;edges=data.edge_index.numpy();values=probabilities[member[edges[0]]&member[edges[1]]&(probabilities>=.4)]
     return dict(indices=indices,fit=fit.x.tolist(),hits=len(indices),rms=rms,mean_probability=float(values.mean()) if len(values) else 0.,stage='bounded_triplet_path',accepted_geometry=bool(np.isfinite(rms) and rms<=config.rms_limit))
 
-def path_hypotheses(f,t,q,geo,config=Config()):
+def path_hypotheses(f,t,q,geo,config=Config(),seed_edges=None):
     """States contain entire ordered paths; alternatives may reuse observations here.
     No global used-hit set or connected-component union is applied to triplet links.
     Entry history across a shared segment survives in each beam hypothesis.
@@ -73,7 +73,10 @@ def path_hypotheses(f,t,q,geo,config=Config()):
     # Seed diversity is a search budget only, never ownership of hits or regions.
     incident=np.zeros(len(geo),np.float32)
     np.maximum.at(incident,f['pairs'][0],f['p']);np.maximum.at(incident,f['pairs'][1],f['p'])
-    ranked=sorted(transitions,key=lambda s:-(max(v[1] for v in transitions[s])+.15*float(incident[s[0]])))
+    states=transitions if seed_edges is None else (
+        s for s in transitions if tuple(sorted(s)) in seed_edges
+    )
+    ranked=sorted(states,key=lambda s:-(max(v[1] for v in transitions[s])+.15*float(incident[s[0]])))
     seeds=[];visits={}
     for state in ranked:
         if visits.get(state[0],0)>=1:continue
