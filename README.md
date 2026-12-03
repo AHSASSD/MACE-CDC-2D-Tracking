@@ -1,43 +1,31 @@
-# MACE CDC Tracking
+# MACE CDC 直丝与斜丝联合寻迹
 
-[English](./README.md) | [简体中文](./README.zh-CN.md)
+快速运行包内含第 24 轮稳定权重、探测器丝几何和一个示例事件。默认用 CPU 运行，输出每条候选径迹的直丝命中、已确认斜丝、待确认斜丝和粗三维种子状态。
 
-This repository contains the complete reproducible releases of the CDC track-finding project.
+## 运行示例
 
-## Versions
+1. 从 [快速运行包发布页](https://github.com/AHSASSD/MACE-CDC-2D-Tracking/releases/tag/ai6-quickstart-v1) 下载 `mace-cdc-quickstart.zip` 并解压。
+2. Windows 安装 Python 3.10–3.12 后双击 `run-demo.cmd`。第一次运行会创建虚拟环境并下载依赖。打开同目录下的 `result.json` 查看结果。
 
-- `AI工程化4/`: frozen, mature baseline with complete STEP1/STEP2/STEP3/STEP4 training and evaluation flow.
-- [`AI4.1/`](AI4.1/): whole-event AI4 working-copy snapshot, time/no-time retraining, two-pass tracking, optional fragment/Hough recovery, and an explicit timing-information audit. Start with its README; the 98% time-model result is a filtered simulation result, not demonstrated detector performance.
-- `AI工程化5/`: independent development line with separate data contracts, node-state classification, residual recovery, and training scripts.
-- `AI工程化5/iterations/v2_edge_graph/`: experimental shared-hit edge-graph and triplet-classifier branch. It is not promoted to the default pipeline.
-- `工程化2/`: small classic CA/Hough components reused by the AI5 residual experiment.
+已有 Python 环境，或使用 Linux 和 macOS，可在解压目录执行
 
-Original datasets, audit graphs, TensorBoard runs, caches, and temporary reports are intentionally excluded. Generate them with the STEP1 scripts or use the published summary reports in `reports/`.
+```text
+python -m pip install -r requirements.txt
+python -m mace_tracking
+```
 
-## Reproduction order
+## 使用自己的数据
 
-1. Run `AI工程化4/STEP1_生成AI4数据集.py`.
-2. Train with `AI工程化4/STEP2_训练模型.py`.
-3. Run inference with `AI工程化4/STEP3_推理评估.py`.
-4. Run tracking and evaluation with `AI工程化4/STEP4_两级寻迹.py`.
-5. Use the AI5 scripts only after reading `AI工程化5/DATA_CONTRACT.md` and `AI工程化5/WORK_HANDOFF.md`.
+```text
+python -m mace_tracking --input my_event.csv --output my_tracks.json
+```
 
-## Results
+输入一个事件。CSV 字段为 `CellID`、`HitID`、`d`。也可传入包含 `cell_id`、`hit_id`、`d` 一维数组的 NPZ。漂移距离以毫米计，命中编号在事件内唯一。输入应为探测器实际可见命中，已按需要完成外部死时间处理。使用其他探测器丝图时，可用 `--geometry` 提供按丝编号索引、列为 `x,y,u,v,w,length` 的 NPY 文件。
 
-The tested configurations and locked validation metrics are summarized in [`reports/RESULTS.md`](reports/RESULTS.md). AI4 is the stable reference. AI5 edge-graph results are included as experimental evidence and are not a production recommendation.
+`seed_ready=true` 表示已形成可交给后续拟合的粗三维种子。脚本同时保留有直丝候选但斜丝证据仍不足的径迹。
 
-AI4.1's newer whole-event results and data contracts are documented separately in [training/results](AI4.1/docs/TRAINING_AND_RESULTS.md), [recovery principles](AI4.1/docs/TRACKING_AND_RECOVERY.md), and [time-model risks](AI4.1/docs/TIME_MODEL_AUDIT.md). Its raw data and optimizer checkpoints are not distributed.
+## 效果与研究代码
 
-[Updated measurement and scope](AI4.1/docs/MEASUREMENT_UPDATE_20261015.md): AI4.1 explicitly assumes known noisy drift distance for now. TTC matching and iterative distance reconstruction are future work; the reported 5ns timing bound is not yet defined as a Gaussian sigma. Existing simulation comparisons remain valid under this stated assumption.
+在无噪音的 400 个新事件中，第 24 轮粗三维种子效率达到 **96.38%–96.50%**。带合成噪音的 150 个事件中为 **96.29%**。每组对比、匹配口径、假轨和克隆变化见 [结果说明](docs/results.md)。
 
-## Requirements
-
-Python 3.10+, PyTorch 2.x, PyTorch Geometric, NumPy, pandas, SciPy, scikit-learn, joblib, and tqdm.
-
-Set `MACE_CDC_CELL_MAP` and `MACE_CDC_HITS` to the local input Excel files before running STEP1.
-
-## AI6 joint axial/stereo research handoff (2026-11-24)
-
-[交接总览 / Handoff](AI工程化6/docs/HANDOFF.md) · [效果与口径 / Results](AI工程化6/docs/RESULTS.md) · [模型清单 / Model catalog](AI工程化6/docs/MODEL_CATALOG.json) · [代理与同学入口 / Agent entry](AGENT.md)
-
-Includes mature and experimental AI6 code, all located model/resume checkpoints, figures, metadata, measurement NPZ and geometry. Experimental OC is not promoted. Raw OC cluster metrics are not directly comparable with the complete two-stage tracker. Large regenerable graph/latent caches and duplicate archives are listed separately. Existing versions remain intact.
+[完整训练和实验目录](https://github.com/AHSASSD/MACE-CDC-2D-Tracking/tree/archive/full-research-20261203) · [噪音补轨实验发布](https://github.com/AHSASSD/MACE-CDC-2D-Tracking/releases/tag/ai6-noise-experiments-20261203)
