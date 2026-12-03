@@ -1,0 +1,281 @@
+{
+  "train_candidates": 1566,
+  "test_events": 150,
+  "threshold": 1.01,
+  "calibration": [
+    [
+      0.3,
+      {
+        "counts": {
+          "truth_tracks": 1759,
+          "output_candidates": 1697,
+          "matched_tracks": 1631,
+          "fake_candidates": 66
+        },
+        "gained": 36,
+        "lost": 0,
+        "efficiency": 0.9272313814667424,
+        "fake_rate": 0.038892162639952856
+      }
+    ],
+    [
+      0.35,
+      {
+        "counts": {
+          "truth_tracks": 1759,
+          "output_candidates": 1697,
+          "matched_tracks": 1631,
+          "fake_candidates": 66
+        },
+        "gained": 36,
+        "lost": 0,
+        "efficiency": 0.9272313814667424,
+        "fake_rate": 0.038892162639952856
+      }
+    ],
+    [
+      0.39999999999999997,
+      {
+        "counts": {
+          "truth_tracks": 1759,
+          "output_candidates": 1695,
+          "matched_tracks": 1629,
+          "fake_candidates": 66
+        },
+        "gained": 34,
+        "lost": 0,
+        "efficiency": 0.9260943718021604,
+        "fake_rate": 0.03893805309734513
+      }
+    ],
+    [
+      0.44999999999999996,
+      {
+        "counts": {
+          "truth_tracks": 1759,
+          "output_candidates": 1693,
+          "matched_tracks": 1629,
+          "fake_candidates": 64
+        },
+        "gained": 34,
+        "lost": 0,
+        "efficiency": 0.9260943718021604,
+        "fake_rate": 0.03780271707028943
+      }
+    ],
+    [
+      0.49999999999999994,
+      {
+        "counts": {
+          "truth_tracks": 1759,
+          "output_candidates": 1691,
+          "matched_tracks": 1627,
+          "fake_candidates": 64
+        },
+        "gained": 32,
+        "lost": 0,
+        "efficiency": 0.9249573621375782,
+        "fake_rate": 0.03784742755765819
+      }
+    ],
+    [
+      0.5499999999999999,
+      {
+        "counts": {
+          "truth_tracks": 1759,
+          "output_candidates": 1688,
+          "matched_tracks": 1624,
+          "fake_candidates": 64
+        },
+        "gained": 29,
+        "lost": 0,
+        "efficiency": 0.9232518476407049,
+        "fake_rate": 0.037914691943127965
+      }
+    ],
+    [
+      0.5999999999999999,
+      {
+        "counts": {
+          "truth_tracks": 1759,
+          "output_candidates": 1687,
+          "matched_tracks": 1623,
+          "fake_candidates": 64
+        },
+        "gained": 28,
+        "lost": 0,
+        "efficiency": 0.9226833428084139,
+        "fake_rate": 0.03793716656787196
+      }
+    ],
+    [
+      0.6499999999999999,
+      {
+        "counts": {
+          "truth_tracks": 1759,
+          "output_candidates": 1683,
+          "matched_tracks": 1622,
+          "fake_candidates": 61
+        },
+        "gained": 27,
+        "lost": 0,
+        "efficiency": 0.9221148379761228,
+        "fake_rate": 0.036244800950683304
+      }
+    ],
+    [
+      0.7,
+      {
+        "counts": {
+          "truth_tracks": 1759,
+          "output_candidates": 1681,
+          "matched_tracks": 1620,
+          "fake_candidates": 61
+        },
+        "gained": 25,
+        "lost": 0,
+        "efficiency": 0.9209778283115406,
+        "fake_rate": 0.0362879238548483
+      }
+    ],
+    [
+      0.7499999999999999,
+      {
+        "counts": {
+          "truth_tracks": 1759,
+          "output_candidates": 1677,
+          "matched_tracks": 1618,
+          "fake_candidates": 59
+        },
+        "gained": 23,
+        "lost": 0,
+        "efficiency": 0.9198408186469585,
+        "fake_rate": 0.035181872391174714
+      }
+    ],
+    [
+      0.7999999999999998,
+      {
+        "counts": {
+          "truth_tracks": 1759,
+          "output_candidates": 1669,
+          "matched_tracks": 1613,
+          "fake_candidates": 56
+        },
+        "gained": 18,
+        "lost": 0,
+        "efficiency": 0.9169982944855031,
+        "fake_rate": 0.033553025763930495
+      }
+    ],
+    [
+      0.8499999999999999,
+      {
+        "counts": {
+          "truth_tracks": 1759,
+          "output_candidates": 1664,
+          "matched_tracks": 1610,
+          "fake_candidates": 54
+        },
+        "gained": 15,
+        "lost": 0,
+        "efficiency": 0.9152927799886299,
+        "fake_rate": 0.03245192307692308
+      }
+    ],
+    [
+      0.8999999999999999,
+      {
+        "counts": {
+          "truth_tracks": 1759,
+          "output_candidates": 1660,
+          "matched_tracks": 1610,
+          "fake_candidates": 50
+        },
+        "gained": 15,
+        "lost": 0,
+        "efficiency": 0.9152927799886299,
+        "fake_rate": 0.030120481927710843
+      }
+    ],
+    [
+      0.95,
+      {
+        "counts": {
+          "truth_tracks": 1759,
+          "output_candidates": 1656,
+          "matched_tracks": 1607,
+          "fake_candidates": 49
+        },
+        "gained": 12,
+        "lost": 0,
+        "efficiency": 0.9135872654917567,
+        "fake_rate": 0.029589371980676328
+      }
+    ],
+    [
+      1.01,
+      {
+        "counts": {
+          "truth_tracks": 1759,
+          "output_candidates": 1640,
+          "matched_tracks": 1595,
+          "fake_candidates": 45
+        },
+        "gained": 0,
+        "lost": 0,
+        "efficiency": 0.9067652075042638,
+        "fake_rate": 0.027439024390243903
+      }
+    ]
+  ],
+  "baseline": {
+    "counts": {
+      "truth_tracks": 4553,
+      "output_candidates": 4301,
+      "matched_tracks": 4186,
+      "fake_candidates": 114,
+      "clone_candidates": 1
+    },
+    "gained": 0,
+    "lost": 0,
+    "efficiency": 0.9193938062815726,
+    "fake_rate": 0.0265054638456173
+  },
+  "rescued": {
+    "counts": {
+      "truth_tracks": 4553,
+      "output_candidates": 4301,
+      "matched_tracks": 4186,
+      "fake_candidates": 114,
+      "clone_candidates": 1
+    },
+    "gained": 0,
+    "lost": 0,
+    "efficiency": 0.9193938062815726,
+    "fake_rate": 0.0265054638456173
+  },
+  "test_unfiltered": {
+    "counts": {
+      "truth_tracks": 4553,
+      "output_candidates": 4428,
+      "matched_tracks": 4263,
+      "fake_candidates": 164,
+      "clone_candidates": 1
+    },
+    "gained": 77,
+    "lost": 0,
+    "efficiency": 0.9363057324840764,
+    "fake_rate": 0.037037037037037035
+  },
+  "delta_ci_pp": [
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0
+    ]
+  ]
+}

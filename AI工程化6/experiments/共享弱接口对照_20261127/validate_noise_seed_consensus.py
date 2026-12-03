@@ -20,23 +20,28 @@ NAMES=('axial_hits','stereo_hits','distinct_stereo_cells','axial_rms','stereo_me
 
 
 def collect(packet, ordinary, early, reliability, head, multi, circle):
+    weight=reliability[packet[0]['pairs']].prod(0)
+    routes=(ordinary,early,tuple(p*weight for p in early))
+    return collect_routes(packet,routes,reliability,head,multi,circle)
+
+
+def collect_routes(packet, route_scores, reliability, head, multi, circle, keep_tracks=False):
     current=source.current
     f,geo,d,truth=packet
     pairs,stereo,cells=(f[k] for k in ('pairs','stereo','cells'))
     probe=current.noise.base.probe
     st=probe.coarse
-    weight=reliability[pairs].prod(0)
     def reconstruct(p,q):
         tracks,_=current.recover(pairs,p,q,geo,d,cells,head,.20)
         tracks,_=current.supplement(tracks,pairs,p,q,geo,d,cells,multi)
         tracks,_=current.grow(tracks,pairs,p,q,geo,d,cells,circle)
-        return [t for t in tracks if t['coarse_3d']['seed_ready']]
-    first=reconstruct(*ordinary)
-    baseline=probe.seeds(first,truth,stereo,cells)
-    routes=(first,reconstruct(*early),reconstruct(*(p*weight for p in early)))
+        return tracks
+    full_routes=tuple(reconstruct(*scores) for scores in route_scores)
+    routes=tuple([t for t in group if t['coarse_3d']['seed_ready']] for group in full_routes)
+    baseline=probe.seeds(routes[0],truth,stereo,cells) if truth is not None else None
     matrix=np.zeros((len(cells),len(cells)),np.float32)
-    matrix[tuple(pairs)]=ordinary[0]
-    matrix[tuple(pairs[::-1])]=ordinary[0]
+    matrix[tuple(pairs)]=route_scores[0][0]
+    matrix[tuple(pairs[::-1])]=route_scores[0][0]
     by_key={}
     hit_sets=[[(t,set(t['indices'])) for t in group] for group in routes]
     for i,group in enumerate(hit_sets):
@@ -56,26 +61,40 @@ def collect(packet, ordinary, early, reliability, head, multi, circle):
             x=[len(aa),len(ss),len(np.unique(cells[ss])),t['rms'],np.median(errors),
                np.quantile(errors,.90),a_support,s_support,1-reliability[aa].mean(),
                1-reliability[ss].mean(),overlap]
-            routes_seen=[0.,0.,0.]
+            routes_seen=[0.]*len(routes)
             routes_seen[i]=1.
-            tid=next(iter(source.matched_ids([t],truth,stereo,cells)),None)
-            by_key[key]=dict(indices=list(key),x=list(map(float,x)),routes=routes_seen,match=tid)
+            item=dict(indices=list(key),x=list(map(float,x)),routes=routes_seen)
+            if truth is not None:
+                item['match']=next(iter(source.matched_ids([t],truth,stereo,cells)),None)
+            if keep_tracks:
+                item['track']=t
+            by_key[key]=item
     pool=list(by_key.values())
     for r in pool:
         r['x'].extend(r['routes'])
-    return dict(baseline=baseline,pool=pool)
+    result=dict(baseline=baseline,pool=pool)
+    if keep_tracks:
+        result['provisional']=[t for t in full_routes[0] if not t['coarse_3d']['seed_ready']]
+    return result
 
 
-def accept(row,cut,add):
-    choices=[t for t in row['pool'] if t['routes'][0] and t['p']>=cut]
-    extras=[t for t in row['pool'] if not t['routes'][0] and t['p']>=add]
-    known=set()
+def select_candidates(pool,cut,add):
+    choices=[t for t in pool if t['routes'][0] and t['p']>=cut]
+    extras=[t for t in pool if not t['routes'][0] and t['p']>=add]
     used=set()
-    stats=Counter(truth_tracks=row['baseline']['truth_tracks'])
+    selected=[]
     for t in choices+sorted(extras,key=lambda t:-t['p']):
         if not used.isdisjoint(t['indices']):
             continue
         used.update(t['indices'])
+        selected.append(t)
+    return selected
+
+
+def accept(row,cut,add):
+    known=set()
+    stats=Counter(truth_tracks=row['baseline']['truth_tracks'])
+    for t in select_candidates(row['pool'],cut,add):
         stats['output_candidates']+=1
         tid=t['match']
         if tid is None:

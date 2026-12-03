@@ -1,4 +1,5 @@
 """Replicate a conservative fake veto and the frozen additive candidate gate."""
+import argparse
 from collections import Counter
 from concurrent.futures import FIRST_COMPLETED,ProcessPoolExecutor,wait
 import json
@@ -49,6 +50,9 @@ def chosen_tracks(row,drop,add,addition_cut):
 
 
 def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--replicate', action='store_true', help='Use 300 further events, excluding the original 140-event validation.')
+    args=parser.parse_args()
     base=current.noise.base
     stress=current.noise
     probe=base.probe
@@ -56,7 +60,8 @@ def main():
     root=probe.DATA_ROOT.parent/'joint_training'
     ref=root/'noise_seed_consensus'
     learner=root/'learned_current_noise_suppression'
-    out=root/'noise_fake_veto_validation'
+    initial_validation=root/'noise_fake_veto_validation'
+    out=root/'noise_fake_veto_replication' if args.replicate else initial_validation
     out.mkdir(exist_ok=True)
     def load(p):
         return json.loads(p.read_text(encoding='utf8'))
@@ -69,17 +74,20 @@ def main():
     model=HistGradientBoostingClassifier(max_iter=70,max_leaf_nodes=10,min_samples_leaf=10,l2_regularization=3)
     with threadpool_limits(limits=3):
         model.fit([t['x'] for t in fitted],[t['match'] is None for t in fitted])
-    rng=np.random.default_rng(SEED)
+    rng=np.random.default_rng(SEED+1 if args.replicate else SEED)
     labels=('learned_current_noise_suppression','additive_noisy_candidates','noise_seed_consensus',
             'paired_noise_edge_calibration','paired_local_stereo_recovery','noise_augmented_edge_head','noise_typed_edge_ablation')
     historical=[load(root/k/'contract.json')['plan'] for k in labels]
     first=load(root/'current_noisy_tracking_validation'/'contract.json')['plan']
+    initial=load(initial_validation/'contract.json')['plan'] if args.replicate else {}
     plan={}
+    sample_size=30 if args.replicate else 14
     for j,name in enumerate(prev['plan']):
         seen={i for spec in historical for ids in spec[name].values() for i in ids}
         for group in first.values():
             seen.update(group[name])
-        plan[name]=sorted(map(int,rng.choice(sorted(set(range(j*1000,(j+1)*1000))-seen),14,replace=False)))
+        seen.update(initial.get(name, ()))
+        plan[name]=sorted(map(int,rng.choice(sorted(set(range(j*1000,(j+1)*1000))-seen),sample_size,replace=False)))
     geom=probe.DATA_ROOT/'wire_geometry.npy'
     aux,rescue,_=current.load_settings(probe.WITH_D,geom)
     multi,multi_hash=current.load_gate()
@@ -90,7 +98,13 @@ def main():
              multi=multi_hash,circle=circle_hash,veto=VETO,add_cut=add_cut)
     contract=out/'contract.json'
     if contract.exists():
-        assert load(contract)==cfg
+        saved=load(contract)
+        if not args.replicate and saved == dict(cfg,code=saved['code']) and saved['code'] != cfg['code']:
+            # Preserve the original validation output as immutable evidence.
+            if (out/'summary.json').exists():
+                print(out/'summary.json', flush=True)
+                return
+        assert saved==cfg
     else:
         probe.save_json(contract,cfg)
     geo=np.load(geom)

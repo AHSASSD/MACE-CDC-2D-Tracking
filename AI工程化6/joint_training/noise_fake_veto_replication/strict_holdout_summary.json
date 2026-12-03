@@ -1,0 +1,269 @@
+{
+  "validation": {
+    "events": 136,
+    "results": {
+      "baseline": {
+        "matched_tracks": 3691,
+        "truth_tracks": 4048,
+        "fake_candidates": 95,
+        "output_candidates": 3786,
+        "efficiency_pct": 91.18083003952569,
+        "fake_rate_pct": 2.509244585314316,
+        "gained": 0,
+        "lost": 0,
+        "clones": 0,
+        "delta_ci_pp": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "additive": {
+        "matched_tracks": 3695,
+        "truth_tracks": 4048,
+        "fake_candidates": 95,
+        "output_candidates": 3790,
+        "efficiency_pct": 91.2796442687747,
+        "fake_rate_pct": 2.5065963060686016,
+        "gained": 4,
+        "lost": 0,
+        "clones": 0,
+        "delta_ci_pp": [
+          [
+            0.0,
+            0.22601849619444409
+          ],
+          [
+            -0.006221215550400901,
+            0.0
+          ]
+        ]
+      },
+      "veto": {
+        "matched_tracks": 3690,
+        "truth_tracks": 4048,
+        "fake_candidates": 89,
+        "output_candidates": 3779,
+        "efficiency_pct": 91.15612648221344,
+        "fake_rate_pct": 2.35512040222281,
+        "gained": 0,
+        "lost": 1,
+        "clones": 0,
+        "delta_ci_pp": [
+          [
+            -0.07530120481927804,
+            0.0
+          ],
+          [
+            -0.28178298925335943,
+            -0.05050265828263
+          ]
+        ]
+      },
+      "both": {
+        "matched_tracks": 3694,
+        "truth_tracks": 4048,
+        "fake_candidates": 89,
+        "output_candidates": 3783,
+        "efficiency_pct": 91.25494071146245,
+        "fake_rate_pct": 2.352630187681734,
+        "gained": 4,
+        "lost": 1,
+        "clones": 0,
+        "delta_ci_pp": [
+          [
+            -0.025233409033553755,
+            0.21604105539365565
+          ],
+          [
+            -0.2842205712460843,
+            -0.0524098725166723
+          ]
+        ]
+      }
+    }
+  },
+  "replication": {
+    "events": 278,
+    "results": {
+      "baseline": {
+        "matched_tracks": 7580,
+        "truth_tracks": 8248,
+        "fake_candidates": 194,
+        "output_candidates": 7776,
+        "efficiency_pct": 91.90106692531523,
+        "fake_rate_pct": 2.4948559670781894,
+        "gained": 0,
+        "lost": 0,
+        "clones": 2,
+        "delta_ci_pp": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "additive": {
+        "matched_tracks": 7596,
+        "truth_tracks": 8248,
+        "fake_candidates": 194,
+        "output_candidates": 7792,
+        "efficiency_pct": 92.09505334626576,
+        "fake_rate_pct": 2.4897330595482545,
+        "gained": 16,
+        "lost": 0,
+        "clones": 2,
+        "delta_ci_pp": [
+          [
+            0.10775862068965747,
+            0.2949499047107442
+          ],
+          [
+            -0.008018779150585856,
+            -0.0026788976132928583
+          ]
+        ]
+      },
+      "veto": {
+        "matched_tracks": 7579,
+        "truth_tracks": 8248,
+        "fake_candidates": 190,
+        "output_candidates": 7771,
+        "efficiency_pct": 91.88894277400583,
+        "fake_rate_pct": 2.444987775061125,
+        "gained": 0,
+        "lost": 1,
+        "clones": 2,
+        "delta_ci_pp": [
+          [
+            -0.03674219228413378,
+            0.0
+          ],
+          [
+            -0.10056167874202253,
+            -0.011790112040369817
+          ]
+        ]
+      },
+      "both": {
+        "matched_tracks": 7595,
+        "truth_tracks": 8248,
+        "fake_candidates": 190,
+        "output_candidates": 7787,
+        "efficiency_pct": 92.08292919495635,
+        "fake_rate_pct": 2.439964042635161,
+        "gained": 16,
+        "lost": 1,
+        "clones": 2,
+        "delta_ci_pp": [
+          [
+            0.08558503484533686,
+            0.28763269315169143
+          ],
+          [
+            -0.10616296897067974,
+            -0.01540525131420844
+          ]
+        ]
+      }
+    }
+  },
+  "pooled": {
+    "events": 414,
+    "results": {
+      "baseline": {
+        "matched_tracks": 11271,
+        "truth_tracks": 12296,
+        "fake_candidates": 289,
+        "output_candidates": 11562,
+        "efficiency_pct": 91.66395575797007,
+        "fake_rate_pct": 2.499567548866978,
+        "gained": 0,
+        "lost": 0,
+        "clones": 2,
+        "delta_ci_pp": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "additive": {
+        "matched_tracks": 11291,
+        "truth_tracks": 12296,
+        "fake_candidates": 289,
+        "output_candidates": 11582,
+        "efficiency_pct": 91.82661027976577,
+        "fake_rate_pct": 2.4952512519426695,
+        "gained": 20,
+        "lost": 0,
+        "clones": 2,
+        "delta_ci_pp": [
+          [
+            0.09012699713232264,
+            0.24230676035861265
+          ],
+          [
+            -0.0065301365282671026,
+            -0.002407390374679522
+          ]
+        ]
+      },
+      "veto": {
+        "matched_tracks": 11269,
+        "truth_tracks": 12296,
+        "fake_candidates": 279,
+        "output_candidates": 11550,
+        "efficiency_pct": 91.6476903057905,
+        "fake_rate_pct": 2.4155844155844157,
+        "gained": 0,
+        "lost": 2,
+        "clones": 2,
+        "delta_ci_pp": [
+          [
+            -0.040849673202614234,
+            0.0
+          ],
+          [
+            -0.14081601347356806,
+            -0.03370636955906518
+          ]
+        ]
+      },
+      "both": {
+        "matched_tracks": 11289,
+        "truth_tracks": 12296,
+        "fake_candidates": 279,
+        "output_candidates": 11570,
+        "efficiency_pct": 91.8103448275862,
+        "fake_rate_pct": 2.411408815903198,
+        "gained": 20,
+        "lost": 2,
+        "clones": 2,
+        "delta_ci_pp": [
+          [
+            0.07263336292470113,
+            0.22801395785899617
+          ],
+          [
+            -0.1443315127892451,
+            -0.03836215814146933
+          ]
+        ]
+      }
+    }
+  }
+}

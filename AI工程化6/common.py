@@ -74,7 +74,10 @@ class JointEventDataset(torch.utils.data.Dataset):
     def __getitem__(self,index):
         eid=self.ids[index]
         with np.load(self.root/'events'/f'event_{eid:05d}.npz') as f:
-            return build_graph(f['cell_id'],f['d'],f['hit_id'],self.geometry,f['truth'],eid)
+            graph=build_graph(f['cell_id'],f['d'],f['hit_id'],self.geometry,f['truth'],eid)
+        if self.metadata.get('synthetic_noise'):
+            graph.y *= (graph.truth[graph.edge_index] >= 0).all(0)
+        return graph
 
 class JointInteractionNetwork(nn.Module):
     """Shared 256-wide message trunk, eight passes, type-conditioned edge heads.

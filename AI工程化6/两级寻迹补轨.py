@@ -21,6 +21,7 @@ def main():
     modes.add_argument('--validated-recovery', dest='profile', action='store_const', const='validated')
     modes.add_argument('--multifragment-recovery', dest='profile', action='store_const', const='multifragment')
     modes.add_argument('--circle-growth-recovery', dest='profile', action='store_const', const='circle_growth')
+    modes.add_argument('--noise-aware', dest='profile', action='store_const', const='noise_aware')
     parser.set_defaults(profile='multifragment')
     args = parser.parse_args()
     if args.output.exists():
@@ -32,8 +33,10 @@ def main():
         import validated_recovery as recovery
         if args.profile != 'validated':
             import multifragment_recovery as multi
-        if args.profile == 'circle_growth':
+        if args.profile in ('circle_growth', 'noise_aware'):
             import circle_growth_recovery as growth
+        if args.profile == 'noise_aware':
+            import noise_candidate_policy as noise
     finally:
         sys.path.remove(experiment_dir)
 
@@ -54,25 +57,32 @@ def main():
     auxiliary, head, plan = recovery.load_settings(weight, geometry_path)
     torch.set_num_threads(2)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
-    graph = build_graph(cells, drift, ids, geometry, truth=None, event_id=args.event).to(device)
-    pairs, p = recovery.predict_auxiliary(graph, JointInteractionNetwork, weight, device)
-    aux_pairs, q = recovery.predict_auxiliary(graph, JointInteractionNetwork, auxiliary, device)
-    if not np.array_equal(pairs, aux_pairs):
-        raise ValueError('Candidate graph alignment mismatch')
-
     geo = geometry[cells]
-    tracks, stats = recovery.recover(pairs, p, q, geo, drift, cells, head, plan['offset'])
-    origins = ['baseline_confirmed'] * stats['protected_count'] + ['recovered'] * stats['added_count']
-    if args.profile != 'validated':
+    graph = build_graph(cells, drift, ids, geometry, truth=None, event_id=args.event)
+    if args.profile == 'noise_aware':
         gate, gate_hash = multi.load_gate()
-        tracks, activity = multi.supplement(tracks, pairs, p, q, geo, drift, cells, gate)
-        origins.extend(['multifragment_recovered'] * activity['added_count'])
-        stats['multifragment'] = dict(activity, gate_sha256=gate_hash)
-    if args.profile == 'circle_growth':
         cuts, validation_hash = growth.load_profile()
-        tracks, activity = growth.supplement(tracks, pairs, p, q, geo, drift, cells, cuts)
-        origins.extend(['circle_growth_recovered'] * activity['added_count'])
-        stats['circle_growth'] = dict(activity, validation_sha256=validation_hash)
+        tracks, origins, stats = noise.reconstruct(graph, geo, drift, (weight, auxiliary), head,
+                                                  gate, cuts, (gate_hash, validation_hash), device)
+    else:
+        graph = graph.to(device)
+        pairs, p = recovery.predict_auxiliary(graph, JointInteractionNetwork, weight, device)
+        aux_pairs, q = recovery.predict_auxiliary(graph, JointInteractionNetwork, auxiliary, device)
+        if not np.array_equal(pairs, aux_pairs):
+            raise ValueError('Candidate graph alignment mismatch')
+
+        tracks, stats = recovery.recover(pairs, p, q, geo, drift, cells, head, plan['offset'])
+        origins = ['baseline_confirmed'] * stats['protected_count'] + ['recovered'] * stats['added_count']
+        if args.profile != 'validated':
+            gate, gate_hash = multi.load_gate()
+            tracks, activity = multi.supplement(tracks, pairs, p, q, geo, drift, cells, gate)
+            origins.extend(['multifragment_recovered'] * activity['added_count'])
+            stats['multifragment'] = dict(activity, gate_sha256=gate_hash)
+        if args.profile == 'circle_growth':
+            cuts, validation_hash = growth.load_profile()
+            tracks, activity = growth.supplement(tracks, pairs, p, q, geo, drift, cells, cuts)
+            origins.extend(['circle_growth_recovered'] * activity['added_count'])
+            stats['circle_growth'] = dict(activity, validation_sha256=validation_hash)
 
     stereo = np.linalg.norm(geo[:, 2:4], axis=1) > 1e-9
     assigned = set()

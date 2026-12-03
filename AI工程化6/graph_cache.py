@@ -98,4 +98,4 @@ def generate(output,source=DATA_ROOT,shard_size=32):
     print('COMPLETE',total_bytes,'bytes',flush=True)
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);a=p.parse_args();generate(a.output)
+    p=argparse.ArgumentParser();p.add_argument('--output',type=Path,required=True);p.add_argument('--dataset-root',type=Path,default=DATA_ROOT);a=p.parse_args();generate(a.output,a.dataset_root)

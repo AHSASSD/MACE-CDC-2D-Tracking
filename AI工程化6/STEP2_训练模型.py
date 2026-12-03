@@ -66,10 +66,16 @@ def main():
     p.add_argument('--shared-with-d',action='store_true',
                    help='Fine-tune the drift-aware backbone with dead-time compatible labels')
     p.add_argument('--initialize-from',type=Path,help='Initialize weights only from a trusted AI6 training state')
+    p.add_argument('--initial-with-d-weights',type=Path,help='Warm-start from an AI6 joint drift-aware weight file')
+    p.add_argument('--learning-rate',type=float)
     p.add_argument('--shared-geometry-v2',action='store_true',help='Train the geometry-context model from scratch')
     p.add_argument('--shared-loss-comparison',choices=['control','balanced'],
                    help='Warm-start the original backbone and vary only the loss')
     args=p.parse_args()
+    if args.initial_with_d_weights and (args.without_d or args.initialize_from or args.shared_geometry_v2):
+        p.error('--initial-with-d-weights requires the original joint architecture with drift features')
+    if args.learning_rate is not None and (not np.isfinite(args.learning_rate) or args.learning_rate<=0):
+        p.error('--learning-rate must be finite and positive')
     if args.shared_with_d and (args.without_d or not args.deadtime_overlay or not args.initialize_from):
         p.error('--shared-with-d requires an overlay and drift-aware initial weights')
     if args.shared_geometry_v2:
@@ -109,6 +115,8 @@ def main():
             config['shared_positive_weight']=4
     if args.initialize_from:
         config['initial_weights_sha256']=sha(args.initialize_from)
+    if args.initial_with_d_weights:
+        config['initial_with_d_weights_sha256']=sha(args.initial_with_d_weights)
     model_type=JointInteractionNetwork
     loss_fn=graph_balanced_loss
     if args.shared_geometry_v2:
@@ -139,7 +147,11 @@ def main():
     if compare_edges and not args.shared_with_d:
         config['selection']=dict(precision=.90,total_recall_floor=shared_v2.TOTAL_RECALL_FLOOR,
                                  criterion='maximize shared recall after total recall floor')
+    if args.learning_rate is not None:
+        config['initial_lr']=args.learning_rate
     model=model_type(chunk_size=args.chunk_size,recompute_policy=os.getenv('MACE_RECOMPUTE','all')).to(device)
+    if args.initial_with_d_weights and not args.resume:
+        model.load_state_dict(torch.load(args.initial_with_d_weights,map_location='cpu',weights_only=True))
     if args.initialize_from and not args.resume:
         source=torch.load(args.initialize_from,map_location='cpu',weights_only=args.shared_with_d)
         if args.shared_with_d:
