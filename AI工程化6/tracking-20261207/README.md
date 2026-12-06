@@ -4,7 +4,7 @@
 
 ## Windows 运行
 
-解压后安装 64 位 Python 3.10–3.12（推荐 3.11），双击 `run-demo.cmd`。首次运行联网安装 CPU 版 PyTorch 和依赖，环境保存在目录内，之后双击即可复用。结果写入 `result.json`，重复运行会另存带时间的结果。
+解压后双击 `run-demo.cmd`。脚本优先尝试已激活的 Conda 环境、当前 Python、其 Conda 安装下的已有环境及随包目录中的 `.venv`。如果都没有所需的依赖，才用本机 64 位 Python 3.10–3.12 创建 `.venv`，并联网安装 CPU 版 PyTorch 和依赖。结果写入 `result.json`，重复运行会另存带时间的结果。
 
 已有 Python 环境也可安装 `requirements.txt` 后运行 `python -X utf8 run_demo.py`。需使用自己的 GPU 环境时，直接调用寻迹入口。
 

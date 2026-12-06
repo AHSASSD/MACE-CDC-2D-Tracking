@@ -8,6 +8,34 @@ import subprocess
 import sys
 
 root = Path(__file__).resolve().parent
+
+
+def compatible_python():
+    active = os.environ.get("CONDA_PREFIX")
+    conda = Path(sys.base_prefix) / "envs"
+    candidates = [Path(sys.executable)]
+    if active:
+        candidates.insert(0, Path(active) / "python.exe")
+    candidates.extend(sorted(conda.glob("*/python.exe")))
+    candidates.append(root / ".venv" / "Scripts" / "python.exe")
+    check = "import torch, torch_geometric, numpy, scipy, networkx, pandas, sklearn"
+    for python in dict.fromkeys(candidates):
+        if python.is_file() and subprocess.run(
+            [str(python), "-c", check],
+            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False,
+        ).returncode == 0:
+            return python
+    return None
+
+
+if "--reuse-environment" in sys.argv:
+    python = compatible_python()
+    if python is None:
+        sys.exit(3)
+    print(f"Using Python: {python}", flush=True)
+    result = subprocess.run([str(python), "-X", "utf8", str(__file__)], check=False)
+    sys.exit(0 if result.returncode == 0 else 1)
+
 output = root / "result.json"
 if output.exists():
     output = root / f"result-{datetime.now():%Y%m%d-%H%M%S-%f}.json"
