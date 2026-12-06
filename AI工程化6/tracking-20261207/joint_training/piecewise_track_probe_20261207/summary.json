@@ -1,0 +1,90 @@
+{
+  "events": 320,
+  "baseline": {
+    "truth_tracks": 9573,
+    "matched_tracks": 9281,
+    "fake_candidates": 326,
+    "clone_candidates": 5,
+    "output_candidates": 9612
+  },
+  "coverage": {
+    "short": {
+      "missed": 101,
+      "has_two_pure_arms": 0,
+      "reaches_50pct_A": 0
+    },
+    "large_arc_proxy": {
+      "missed": 5,
+      "has_two_pure_arms": 2,
+      "reaches_50pct_A": 1
+    },
+    "irregular_unresolved": {
+      "missed": 56,
+      "has_two_pure_arms": 16,
+      "reaches_50pct_A": 12
+    },
+    "smooth_control": {
+      "missed": 119,
+      "has_two_pure_arms": 5,
+      "reaches_50pct_A": 5
+    },
+    "piecewise_proxy": {
+      "missed": 11,
+      "has_two_pure_arms": 7,
+      "reaches_50pct_A": 6
+    }
+  },
+  "proposals": {
+    "smooth": 3
+  },
+  "results": {
+    "smooth_0.35": {
+      "gain": 0,
+      "loss": 1,
+      "fakes": 325,
+      "clones": 4,
+      "joins": 3,
+      "join_smooth": 3
+    },
+    "smooth_0.65": {
+      "gain": 0,
+      "loss": 1,
+      "fakes": 325,
+      "clones": 4,
+      "joins": 3,
+      "join_smooth": 3
+    },
+    "smooth_0.95": {
+      "gain": 0,
+      "loss": 1,
+      "fakes": 325,
+      "clones": 4,
+      "joins": 3,
+      "join_smooth": 3
+    },
+    "smooth_and_kink_0.35": {
+      "gain": 0,
+      "loss": 1,
+      "fakes": 325,
+      "clones": 4,
+      "joins": 3,
+      "join_smooth": 3
+    },
+    "smooth_and_kink_0.65": {
+      "gain": 0,
+      "loss": 1,
+      "fakes": 325,
+      "clones": 4,
+      "joins": 3,
+      "join_smooth": 3
+    },
+    "smooth_and_kink_0.95": {
+      "gain": 0,
+      "loss": 1,
+      "fakes": 325,
+      "clones": 4,
+      "joins": 3,
+      "join_smooth": 3
+    }
+  }
+}

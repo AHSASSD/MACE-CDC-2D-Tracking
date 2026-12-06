@@ -1,0 +1,56 @@
+{
+  "code": "cb7411c7b625865faad566fafec2d9e8ddb177c7ea7c5918f325ade6859cf507",
+  "source": "1a64fdec466a96ab0c9e8156ed9b8c93fd5ff0634cfde0555f16aed66a6d562c",
+  "training_events": 250,
+  "calibration_events": 150,
+  "training_candidates": 262,
+  "training_valid": 79,
+  "cut": 0.8250000000000003,
+  "baseline": {
+    "truth_tracks": 4551,
+    "output_candidates": 4442,
+    "fake_candidates": 120,
+    "matched_tracks": 4321,
+    "clone_candidates": 1
+  },
+  "selected": {
+    "truth_tracks": 4551,
+    "output_candidates": 4449,
+    "fake_candidates": 122,
+    "matched_tracks": 4326,
+    "clone_candidates": 1
+  },
+  "features": [
+    "bridge",
+    "rms",
+    "deviation",
+    "stereo",
+    "layers",
+    "hits"
+  ],
+  "weights": [
+    0.7723588403372634,
+    -0.5834826170446658,
+    -0.10419515640861235,
+    -0.13962490529998992,
+    1.1672098118526983,
+    0.25014604274215757
+  ],
+  "intercept": -0.5592865889034014,
+  "center": [
+    0.4889712442878548,
+    0.20501003093708273,
+    0.30020989493659056,
+    6.1603053435114505,
+    7.015267175572519,
+    12.278625954198473
+  ],
+  "scale": [
+    0.09440005217839408,
+    0.22187381611689105,
+    0.2552455352160755,
+    2.998261058082535,
+    2.7917127436613227,
+    5.048868176900976
+  ]
+}

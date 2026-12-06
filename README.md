@@ -1,5 +1,11 @@
 # MACE CDC 直丝与斜丝联合寻迹
 
+## AI6 多片段补轨运行版
+
+[下载便携包](https://github.com/AHSASSD/MACE-CDC-2D-Tracking/releases/download/ai6-tracking-20261207/mace-cdc-ai6-20261207.zip) · [本版代码与说明](AI工程化6/tracking-20261207/)
+
+以下是第 24 轮快速运行包的使用说明。
+
 快速运行包内含第 24 轮稳定权重、探测器丝几何和一个示例事件。默认用 CPU 运行，输出每条候选径迹的直丝命中、已确认斜丝、待确认斜丝和粗三维种子状态。
 
 ## 运行示例
