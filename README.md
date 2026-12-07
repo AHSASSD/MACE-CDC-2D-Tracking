@@ -2,7 +2,9 @@
 
 ## AI6 多片段补轨运行版
 
-[下载便携包](https://github.com/AHSASSD/MACE-CDC-2D-Tracking/releases/download/ai6-tracking-20261207-r2/mace-cdc-ai6-20261207-r2.zip) · [本版代码与说明](AI工程化6/tracking-20261207/)
+[下载便携包](https://github.com/AHSASSD/MACE-CDC-2D-Tracking/releases/download/ai6-tracking-20261208-fusion/mace-cdc-ai6-20261208-fusion.zip) · [本版代码与说明](AI工程化6/tracking-20261207/)
+
+新版默认使用第 42 轮建主图、第 42 和 41 轮最大分补轨。下载解压后双击 `run-demo.cmd`，或在仓库根目录直接运行同名入口。
 
 以下是第 24 轮快速运行包的使用说明。
 

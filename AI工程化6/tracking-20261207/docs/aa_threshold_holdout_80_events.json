@@ -1,0 +1,60 @@
+{
+  "0.7/0.575": {
+    "counts": {
+      "truth_tracks": 2422,
+      "output_candidates": 2395,
+      "matched_tracks": 2348,
+      "fake_candidates": 47
+    },
+    "axial": {
+      "truth_tracks": 2422,
+      "stereo_eligible_tracks": 2422,
+      "truth_stereo_all": 34273,
+      "output_candidates": 2417,
+      "axial_completeness_sum": 2229.8234215773755,
+      "correct_stereo_matched": 28864,
+      "attached_stereo_matched": 29013,
+      "truth_stereo_matched": 32636,
+      "matched_tracks": 2367,
+      "joint_matched_tracks": 2285,
+      "fake_candidates": 50
+    },
+    "gained": 0,
+    "lost": 0,
+    "ci_eff_pp": [
+      0.0,
+      0.0
+    ],
+    "efficiency": 0.9694467382328654,
+    "fake_rate": 0.01962421711899791
+  },
+  "0.675/0.55": {
+    "counts": {
+      "truth_tracks": 2422,
+      "output_candidates": 2396,
+      "matched_tracks": 2351,
+      "fake_candidates": 45
+    },
+    "axial": {
+      "truth_tracks": 2422,
+      "stereo_eligible_tracks": 2422,
+      "truth_stereo_all": 34273,
+      "output_candidates": 2418,
+      "axial_completeness_sum": 2240.6012164132576,
+      "correct_stereo_matched": 28908,
+      "attached_stereo_matched": 29064,
+      "truth_stereo_matched": 32658,
+      "matched_tracks": 2369,
+      "joint_matched_tracks": 2289,
+      "fake_candidates": 49
+    },
+    "gained": 7,
+    "lost": 4,
+    "ci_eff_pp": [
+      -0.1248972205239213,
+      0.37895535298423055
+    ],
+    "efficiency": 0.9706853839801817,
+    "fake_rate": 0.018781302170283808
+  }
+}

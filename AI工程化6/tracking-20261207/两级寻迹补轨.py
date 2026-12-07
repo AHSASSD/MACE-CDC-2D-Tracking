@@ -7,7 +7,13 @@ from pathlib import Path
 import numpy as np
 import torch
 
-from common import DATA_ROOT, MODEL_ROOT, ROOT, JointInteractionNetwork, build_graph, save_json
+from common import DATA_ROOT, MODEL_ROOT, ROOT, JointInteractionNetwork, build_graph, save_json, sha
+
+
+FUSION_WEIGHTS = (
+    ('ordinary_resume20_20261204', '69a7c0099fc615a308ec38e77692df21fcb3b5079a633aec691d904a7ed83b95'),
+    ('shared_resume20_20261204', 'aece7bbe86325bfe598feba9020d3b1fd733c99bd949f28b12a663b8dd430d95'),
+)
 
 
 @torch.no_grad()
@@ -20,14 +26,28 @@ def main():
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--validated-recovery', dest='profile', action='store_const', const='validated')
     modes.add_argument('--multifragment-recovery', dest='profile', action='store_const', const='multifragment')
+    modes.add_argument('--resume20-fusion', dest='profile', action='store_const', const='resume20_fusion',
+                       help='Use ordinary e42 for the initial tracks and max(e42, e41) for recovery')
     modes.add_argument('--circle-growth-recovery', dest='profile', action='store_const', const='circle_growth')
     modes.add_argument('--noise-aware', dest='profile', action='store_const', const='noise_aware')
     modes.add_argument('--shared-guarded', dest='profile', action='store_const', const='shared_guarded',
                        help='Run the standard decoder and add nonconflicting, geometrically supported shared-model seeds')
     modes.add_argument('--axial-fragment-gap', dest='profile', action='store_const', const='axial_fragment_gap',
                        help='Experimentally join interrupted axial fragments and validate them in 3D')
-    parser.set_defaults(profile='multifragment')
+    parser.set_defaults(profile=None)
+    parser.add_argument('--aa-thresholds', nargs=2, type=float, metavar=('STRICT', 'RELAXED'),
+                        help='Override AA thresholds for initial track finding in the fusion profile')
     args = parser.parse_args()
+    if args.profile is None:
+        args.profile = 'resume20_fusion' if args.snapshot is None else 'multifragment'
+    fusion = args.profile == 'resume20_fusion'
+    if fusion and args.snapshot:
+        parser.error('--resume20-fusion uses two pinned checkpoints')
+    if args.aa_thresholds is not None and not fusion:
+        parser.error('--aa-thresholds requires --resume20-fusion')
+    thresholds = tuple(args.aa_thresholds or (.70, .575))
+    if not 0 <= thresholds[1] < thresholds[0] <= 1:
+        parser.error('expected 0 <= RELAXED < STRICT <= 1')
     if args.output.exists():
         raise FileExistsError(args.output)
 
@@ -69,6 +89,11 @@ def main():
     weight = MODEL_ROOT / snapshot / model_file
     if not uses_frozen_pair:
         auxiliary, head, plan = recovery.load_settings(weight, geometry_path)
+    if fusion:
+        weights = [MODEL_ROOT / folder / model_file for folder, _ in FUSION_WEIGHTS]
+        if any(sha(path) != expected for path, (_, expected) in zip(weights, FUSION_WEIGHTS)):
+            raise ValueError('Fusion checkpoint hashes do not match the validated pair')
+        weight, auxiliary = weights
     torch.set_num_threads(2)
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     geo = geometry[cells]
@@ -114,7 +139,14 @@ def main():
         if not np.array_equal(pairs, aux_pairs):
             raise ValueError('Candidate graph alignment mismatch')
 
-        tracks, stats = recovery.recover(pairs, p, q, geo, drift, cells, head, plan['offset'])
+        if fusion:
+            q = np.maximum(p, q)
+        tracks, stats = recovery.recover(pairs, p, q, geo, drift, cells, head, plan['offset'],
+                                         axial_thresholds=thresholds)
+        if fusion:
+            stats['fusion'] = dict(policy='e42_main_recovery_max_e42_e41', initial_aa_thresholds=thresholds,
+                                   model_sha256=[v for _, v in FUSION_WEIGHTS],
+                                   candidate_calibrator_sha256=plan['confidence_sha256'])
         origins = ['baseline_confirmed'] * stats['protected_count'] + ['recovered'] * stats['added_count']
         if args.profile != 'validated':
             gate, gate_hash = multi.load_gate()

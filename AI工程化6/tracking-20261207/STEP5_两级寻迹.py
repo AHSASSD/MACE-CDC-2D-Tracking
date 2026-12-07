@@ -41,7 +41,7 @@ def simple_components(size, pairs, p):
     return [dict(indices=np.flatnonzero(labels == label).tolist(), stage='simple') for label in np.unique(labels)]
 
 
-def axial_two_pass(geometry, drift, pairs, p):
+def axial_two_pass(geometry, drift, pairs, p, *, thresholds=(.70, .575)):
     axial = np.flatnonzero(np.linalg.norm(geometry[:, 2:4], axis=1) <= 1e-9)
     mapping = np.full(len(geometry), -1, dtype=np.int64)
     mapping[axial] = np.arange(len(axial))
@@ -50,7 +50,10 @@ def axial_two_pass(geometry, drift, pairs, p):
                 wire_y=torch.tensor(geometry[axial, 1], dtype=torch.float64),
                 drift_d=torch.tensor(drift[axial], dtype=torch.float64),
                 edge_index=torch.tensor(mapping[pairs[:, keep]], dtype=torch.long), num_nodes=len(axial))
-    tracks, diagnostics = run_two_pass(data, None, None, None, .70, .575, probabilities=p[keep])
+    strict, relaxed = thresholds
+    if not 0 <= relaxed < strict <= 1:
+        raise ValueError('Expected 0 <= relaxed AA threshold < strict AA threshold <= 1')
+    tracks, diagnostics = run_two_pass(data, None, None, None, strict, relaxed, probabilities=p[keep])
     for track in tracks:
         track['indices'] = axial[track['indices']].tolist()
     return tracks, diagnostics

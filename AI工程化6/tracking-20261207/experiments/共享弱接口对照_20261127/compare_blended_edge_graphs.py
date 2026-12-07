@@ -15,10 +15,10 @@ GLOBAL_WEIGHT = .25
 LOCAL_WEIGHT = .50
 
 
-def reconstruct(f,geo,d,p):
+def reconstruct(f,geo,d,p,*,axial_thresholds=(.70,.575)):
     probe = base.probe
     pairs,cells = f['pairs'],f['cells']
-    axial,_ = probe.axial_two_pass(geo,d,pairs,p)
+    axial,_ = probe.axial_two_pass(geo,d,pairs,p,thresholds=axial_thresholds)
     joint,_ = probe.attach_stereo(axial,geo,d,cells,pairs,p,probe.DEFAULT_CONFIG)
     proposals = probe.coarse.propose(joint,geo,d,cells,pairs,p,refine=False)
     final,_ = probe.coarse.select(joint,proposals,geo,cells,'guarded_loose')

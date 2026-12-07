@@ -46,10 +46,10 @@ def predict_auxiliary(graph, model_type, weight, device):
     return undirected_predictions(graph.edge_index.cpu().numpy(), scores)
 
 
-def recover(pairs, ordinary, auxiliary, geo, drift, cells, head, offset):
+def recover(pairs, ordinary, auxiliary, geo, drift, cells, head, offset, *, axial_thresholds=(.70,.575)):
     stereo = np.linalg.norm(geo[:, 2:4], axis=1) > 1e-9
     graph = dict(pairs=pairs, p=ordinary, cells=cells, stereo=stereo)
-    baseline = reconstruct(graph, geo, drift, ordinary)
+    baseline = reconstruct(graph, geo, drift, ordinary, axial_thresholds=axial_thresholds)
     stable, pool = candidate_pool((graph, geo, drift, None),
                                   (dict(graph, p=auxiliary),), baseline=baseline)
     matrix = np.zeros((len(cells), len(cells)), np.float32)
