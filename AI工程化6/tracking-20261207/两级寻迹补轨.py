@@ -45,7 +45,8 @@ def main():
         parser.error('--resume20-fusion uses two pinned checkpoints')
     if args.aa_thresholds is not None and not fusion:
         parser.error('--aa-thresholds requires --resume20-fusion')
-    thresholds = tuple(args.aa_thresholds or (.70, .575))
+    default_thresholds = (.675, .55) if fusion else (.70, .575)
+    thresholds = tuple(args.aa_thresholds or default_thresholds)
     if not 0 <= thresholds[1] < thresholds[0] <= 1:
         parser.error('expected 0 <= RELAXED < STRICT <= 1')
     if args.output.exists():
